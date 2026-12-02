@@ -6,6 +6,8 @@ interface Props {
   command?: string;
 }
 
+import { logoArt } from "../config/logoArt";
+
 const { user = "ompatel", host = "portfolio", command = "init" } = Astro.props;
 const title = `${user}@${host}`;
 const rule = "-".repeat(title.length);
@@ -47,7 +49,7 @@ const blocks = [
     <div class="screen" id="screen">
       <section class="fetch">
         <div class="art">
-          <img src="/logo.svg" alt="Flower logo" />
+          <pre class="ascii" role="img" aria-label="Flower logo">{logoArt}</pre>
         </div>
 
         <div class="info" id="info">
@@ -139,13 +141,16 @@ const blocks = [
   .art {
     opacity: 0;
     line-height: 0;
-    margin: 2em 4em 4em;
+    margin: 0.5em 2em 2em;
   }
 
-  .art img {
-    display: block;
-    width: 16em;
-    height: auto;
+  .ascii {
+    margin: 0;
+    font: inherit;
+    font-size: 0.8em;
+    line-height: 1;
+    color: var(--fg);
+    white-space: pre;
   }
 
   .info :global(.line) {
