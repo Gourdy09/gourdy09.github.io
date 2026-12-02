@@ -1,0 +1,84 @@
+diff a/src/components/splash.astro b/src/components/splash.astro	(rejected hunks)
+@@ -6,31 +6,33 @@ interface Props {
+   command?: string;
+ }
+ 
++import { logoArt } from "../config/logoArt";
++
+ const { user = "ompatel", host = "portfolio", command = "init" } = Astro.props;
+ const title = `${user}@${host}`;
+ const rule = "-".repeat(title.length);
+ 
+-// Neofetch-style grayscale blocks.
++// Neofetch-style color blocks (maroon to white, matching the logo).
+ const blocks = [
+   [
+-    "#0b0b0b",
+-    "#242424",
+-    "#3d3d3d",
+-    "#575757",
+-    "#717171",
+-    "#8c8c8c",
+-    "#a6a6a6",
+-    "#c0c0c0",
++    "#1c0308",
++    "#321319",
++    "#49222a",
++    "#5f323b",
++    "#75414b",
++    "#8b515c",
++    "#a2606d",
++    "#b8707e",
+   ],
+   [
+-    "#1a1a1a",
+-    "#333333",
+-    "#4d4d4d",
+-    "#666666",
+-    "#808080",
+-    "#9b9b9b",
+-    "#b5b5b5",
+-    "#f4f4f4",
++    "#2c050d",
++    "#49272e",
++    "#66484e",
++    "#836a6f",
++    "#9f8c8f",
++    "#bcaeb0",
++    "#d9cfd0",
++    "#f6f1f1",
+   ],
+ ];
+ ---
+@@ -47,7 +49,7 @@ const blocks = [
+     <div class="screen" id="screen">
+       <section class="fetch">
+         <div class="art">
+-          <img src="/gourdy.svg" alt="Gourdy mascot" />
++          <pre class="ascii" role="img" aria-label="Flower logo">{logoArt}</pre>
+         </div>
+ 
+         <div class="info" id="info">
+@@ -139,14 +141,16 @@ const blocks = [
+   .art {
+     opacity: 0;
+     line-height: 0;
+-    margin: 2em 4em 4em;
++    margin: 0.5em 2em 2em;
+   }
+ 
+-  .art img {
+-    display: block;
+-    width: 16em;
+-    height: auto;
+-    image-rendering: pixelated;
++  .ascii {
++    margin: 0;
++    font: inherit;
++    font-size: 0.8em;
++    line-height: 1;
++    color: var(--fg);
++    white-space: pre;
+   }
+ 
+   .info :global(.line) {
